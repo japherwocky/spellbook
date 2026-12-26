@@ -69,6 +69,10 @@ jobs:
       with:
         modrinth-id: spellbook-plugin
         modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+        # Don't try to unfeature older versions. mc-publish's default (`subset`) does that
+        # by editing them *after* the new version is uploaded, and MODRINTH_TOKEN only has
+        # the Create versions scope: the 1.6.0 run published fine and then failed with a 401.
+        modrinth-unfeature-mode: none
         files: ${{ steps.jar.outputs.jar_path }}
         name: Spellbook ${{ steps.version.outputs.version }}
         version: ${{ steps.version.outputs.version }}
