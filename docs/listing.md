@@ -63,8 +63,12 @@ them out of the table.
 
 ## Requirements
 
-- Paper 26.2 or newer
+- Paper 26.2, 26.3 or 26.4.1
 - Java 25 or newer
+
+It's built against the Paper 26.2 API, so it won't load on anything older.
+A newer version gets added to the list once we've run the plugin on it;
+26.4 (without the .1) isn't there because nobody has.
 
 ## Setup
 

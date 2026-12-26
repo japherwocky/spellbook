@@ -33,7 +33,7 @@ Modern vanilla-style Minecraft enchantment plugin for Paper servers.
 
 ### Development Setup
 
-1. This plugin is designed for Paper servers (Minecraft 26.2+)
+1. This plugin is built against the Paper 26.2 API and runs on Paper 26.2, 26.3 and 26.4.1 (it won't load on anything older than 26.2; 26.4 without the .1 hasn't been tried)
 2. Place the compiled JAR in your Paper server's `plugins` folder
 3. Restart your server to load the plugin
 

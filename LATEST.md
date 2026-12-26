@@ -23,7 +23,9 @@
 
 ## Compatibility
 
-- **Paper 26.2+** and **Java 25+** — unchanged from 1.5.x
+- **Paper 26.2, 26.3 and 26.4.1**, on **Java 25+**
+- Built against the Paper 26.2 API, the same as 1.5.x, so it does not load on anything older than 26.2
+- 26.3 and 26.4.1 were added to this list in December 2026, after the 1.6.0 jar had been run on them; the jar itself has not changed. On 26.4.1 it loads and registers all 18 enchantments, but it has not been play-tested in game there yet. Minecraft 26.4 (without the .1) has not been tried
 - No config changes required; new behavior works out of the box
 
 ## Installation

@@ -75,10 +75,21 @@ jobs:
         version-type: release
         changelog: ${{ github.event.release.body }}
         loaders: paper
-        # Keep in sync with the Minecraft/Paper version the plugin targets.
-        # Nothing fails loudly when this drifts — releases just won't show for newer MC versions.
+        # The Minecraft versions this jar has actually been run on. That is more than the
+        # one it is built against: api-version in paper-plugin.yml stays at the oldest
+        # entry so Paper loads the same jar on every version listed here.
+        # Add a version once the plugin has been run on it. Nothing fails loudly when this
+        # drifts — releases just won't show for newer MC versions. Entries are exact, not
+        # ranges: 26.4 is absent on purpose (never run), while 26.4.1 is listed.
+        # See "game-versions drift" in AGENTS.md.
         game-versions: |
           26.2
+          26.3
+          26.4.1
+        # Publish the list above as written. mc-publish@v3's action.yml defaults this to
+        # `releases`, but its README documents `releases | min-major | min-minor`, and
+        # min-minor would silently cut a multi-version list down to 26.2 alone.
+        game-version-filter: releases
         # CurseForge stub — an older version of the plugin was published there historically.
         # To enable: add a CURSEFORGE_TOKEN secret, then uncomment both lines.
         # curseforge-id: 000000 # numeric ID from the CF project page ("About" section)

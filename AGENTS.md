@@ -4,11 +4,11 @@ This document provides context for AI agents working on the Spellbook Minecraft 
 
 ## Project Overview
 
-**Spellbook** is a modern vanilla-style enchantment plugin for Paper Minecraft servers (26.2+). It adds custom enchantments that feel native to the game using Paper's modern registry API.
+**Spellbook** is a modern vanilla-style enchantment plugin for Paper Minecraft servers (26.2, 26.3 and 26.4.1). It adds custom enchantments that feel native to the game using Paper's modern registry API.
 
 - **Language**: Java 25
 - **Build Tool**: Maven
-- **Platform**: Paper API 26.2+ (Minecraft 26.2)
+- **Platform**: built against Paper API 26.2 (`api-version: '26.2'`); run on Paper 26.2, 26.3 and 26.4.1 — see [Supported Minecraft versions](#supported-minecraft-versions)
 - **License**: See LICENSE file
 
 ## Architecture
@@ -189,7 +189,17 @@ The release workflow publishes each new release to Modrinth via [mc-publish](htt
 
 #### Release-publishing gotcha: `game-versions` drift
 
-The `game-versions` list in [release.yml](../.github/workflows/release.yml) is hardcoded and must be updated on every Minecraft/Paper bump, alongside `api-version` in `paper-plugin.yml` and `<java.version>` in `pom.xml`. Nothing fails when it drifts — releases just don't appear for newer Minecraft versions. This is the same silent-drift failure class as the CI JDK version gotcha above; fold it into the same Paper-bump checklist.
+The `game-versions` list in [release.yml](.github/workflows/release.yml) is hardcoded. It is the list of Minecraft versions the jar has actually been run on (see [Supported Minecraft versions](#supported-minecraft-versions)), and it goes stale in two ways. Neither one fails anything — releases just don't appear for newer Minecraft versions. This is the same silent-drift failure class as the CI JDK version gotcha above.
+
+1. **The build target moves.** When `paper-api` in `pom.xml` and `api-version` in `paper-plugin.yml` are bumped, the list has to be revisited alongside `<java.version>`; fold it into the same Paper-bump checklist.
+2. **The server moves and the build target doesn't.** This is the one that actually happened: from October to December 2026 Modrinth listed 1.6.0 for 26.2 only while the same jar was running on Paper 26.3 and then 26.4.1. Paper loads a plugin whose `api-version` is older than the server, so no rebuild was needed, nothing in this repo changed, and so nobody looked at the list. When a server running Spellbook is upgraded, add the new version here **and** edit the already-published version on Modrinth by hand (project page → Versions → the version → Edit → game versions). The workflow only affects future releases.
+
+Rules for the list:
+
+- List only versions the plugin has been run on, as exact versions rather than ranges. A patch release is its own entry: `26.4` is not listed because nobody ran it, while `26.4.1` is.
+- Keep `paper-api` / `api-version` at the *oldest* listed version. Paper refuses to load a plugin that declares a newer API version than the server, so raising it drops older servers for no gain.
+- Leave `game-version-filter: releases` pinned in the workflow. mc-publish's `action.yml` defaults to `releases`, but its README documents a default of `releases | min-major | min-minor`, and `min-minor` keeps only the entries with the lowest minor number — a three-version list would publish as 26.2 alone, with no error.
+- There is deliberately no CI check comparing this list with the server. The version the server runs is `PAPER_VERSION` in `server/start.sh` of the private `funminecraft` repo, which Actions in this repo cannot read without a cross-repo token — one more credential to expire quietly. The comparison belongs on the funminecraft side, where the version actually changes.
 
 ## Testing
 
@@ -208,10 +218,23 @@ The `game-versions` list in [release.yml](../.github/workflows/release.yml) is h
 
 ## Paper API Notes
 
-This plugin uses Paper's modern **Registry API** for enchantments (1.26.2+):
+This plugin uses Paper's modern **Registry API** for enchantments (26.2+):
 - `RegistryKey.ENCHANTMENT` for enchantment registry
 - `TypedKey` for typed registry keys
 - `TagKey` and `TagEntry` for tags
 - `EnchantmentRegistryEntry` for enchantment data
 
 This is the modern replacement for Bukkit's old enchantment API.
+
+## Supported Minecraft versions
+
+The plugin is built against one Paper API version and listed for that version plus every newer one it has been run on. State only what has been checked; when a version is added, add a row here and an entry to `game-versions` in [release.yml](.github/workflows/release.yml).
+
+| Paper | Status | Evidence (Spellbook 1.6.0) |
+|-------|--------|----------------------------|
+| 26.2 | Listed | Build target: `paper-api` `26.2.build.112-stable`, `api-version: '26.2'`. |
+| 26.3 | Listed | Ran on our production server from October 2026 until the 26.4.1 upgrade on 2026-12-25. |
+| 26.4 | Not listed | Never run. The server went from 26.3 straight to 26.4.1. |
+| 26.4.1 | Listed | 2026-12-25, build 90: loads and enables on the live server; a book was summoned with each of the 18 `spellbook:` enchantments with no registry errors; the unchanged source compiles against `paper-api` `26.4.1.build.90-beta`. Nothing packet-level or in-game has been tested by a player yet. |
+
+The 26.3 and 26.4.1 rows are the same 1.6.0 jar that was built for 26.2 — neither involved a rebuild.
