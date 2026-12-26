@@ -1,34 +1,29 @@
-# Spellbook v1.6.0 Release Notes
+# Spellbook v1.6.1 Release Notes
 
-## Enchantment Fixes
+**No plugin changes.** 1.6.1 is built from the same source as 1.6.0; only the version number is different. If you already run 1.6.0, you don't need to update.
 
-- **Volley** — fixed a bug where Volley never fired any extra arrows (a wrong enchantment lookup made the effect silently do nothing). Volley now works as documented, for both normal and spectral arrows.
-- **Replanting** — now only replants **fully-grown** crops. Breaking an immature crop no longer wastes a seed.
-- **Cloaking** — taking damage now **breaks the cloak**: the invisibility ends immediately and the stillness timer resets. *(Behavior change — a cloaked player is no longer unbreakable while being attacked.)*
-- **Smelting** — **Silk Touch now suppresses Smelting**: a tool with both enchantments drops ore blocks unsmelted, preserving the Silk Touch reward. *(Behavior change.)* Smelting still applies to any smeltable block drop (logs → charcoal, sand → glass, ores → ingots).
-- **Armor** — fixed a bug where the armor-bonus attribute modifier could stack repeatedly. Armor values are now recalculated cleanly, and any already-stacked modifiers are removed automatically on the next login or equipment change.
-- **Vein Miner** — durability now follows vanilla rules: Unbreaking applies, netherite tools respect the `unbreakableNetherite` setting while vein mining, and no durability/hunger is drained in creative mode.
-- **Vein Miner** — vein-broken blocks now fire real block-break and drop events, so protection plugins see them and Telekinesis/Smelting apply to the whole vein. Configurable via `enchants.veinminer.fireBlockEvents` (default: on).
+## Why this release exists
 
-## Improvements
+Modrinth listed 1.6.0 for Minecraft 26.2 only, so servers on newer versions were told Spellbook didn't support them. This release is listed for the versions the plugin has actually been run on:
 
-- Smelting: recipe lookups are cached for non-smeltable items too (less work per block broken)
-- Volley: normal and spectral arrows now behave symmetrically (same arrow-count scaling, consistent pickup rules)
-- Vein Miner: durability and hunger are no longer drained when a protection plugin cancels one of the vein's blocks
-
-## Internal
-
-- Documentation refreshed for Java 25 / Paper 26.2 (README, AGENTS.md, enchantment list)
-- Releases are published to Modrinth automatically by CI (since 1.5.1)
+- **Paper 26.2, 26.3 and 26.4.1**, on **Java 25+**
 
 ## Compatibility
 
-- **Paper 26.2+** and **Java 25+** — unchanged from 1.5.x
-- No config changes required; new behavior works out of the box
+- Built against the Paper 26.2 API, the same as 1.6.0, so it does not load on anything older than 26.2
+- **26.3** — the 1.6.0 jar ran on our production server from October to December 2026
+- **26.4.1** — the 1.6.0 jar loads and registers all 18 enchantments there (checked 2026-12-25). It has not been play-tested in game on 26.4.1 yet
+- Minecraft 26.4 (without the .1) has not been tried, and is not listed
+- Those checks were made with the 1.6.0 jar. 1.6.1 is a rebuild of the same source, not a re-test
+- No config changes required
+
+## What changed in 1.6.0
+
+Nothing new here, but if you are coming from 1.5.x, see the [1.6.0 release notes](https://github.com/japherwocky/spellbook/releases/tag/1.6.0) for the enchantment fixes.
 
 ## Installation
 
-1. Download `Spellbook-1.6.0.jar`
+1. Download `Spellbook-1.6.1.jar`
 2. Place in your server's `plugins/` folder
 3. Restart your server
 
